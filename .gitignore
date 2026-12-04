@@ -1,0 +1,6 @@
+# Exported player saves (including browser-numbered downloads)
+colossal-cave-save*.json
+zork-i-save*.json
+
+__pycache__/
+.DS_Store

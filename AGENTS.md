@@ -1,0 +1,4 @@
+- Keep both `web/` directories independently playable when copied and opened via `file://`. Load scripts by relative path; don’t introduce a server or build step for players.
+- Adventure: edit `adventure/glorkz` and `adventure/zh-*.h` rather than generated `adventure/web/data.js`. Edit `adventure/web/handbook.js` for hint wording, `adventure/web/hints.js` for discovery conditions; preserve article IDs used by saved games.
+- Zork I: `zork/web/story.js` and `zork/web/runtime/zvm.min.js` are pinned upstream artifacts. Translations in `zork/web/zh.js` are keyed to VM output fragments. Keep the parser authoritative; see `zork/web/runtime/README.md` for version and save contracts.
+- Both games restore saves by replaying actions. Changing random draws or turn boundaries can break existing branches even if new games still work. Run the checks in `README.md`; `tests/*-win.commands` are test fixtures, not player hints.

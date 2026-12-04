@@ -1,0 +1,466 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="theme-color" content="#182923">
+  <title>大洞穴探险 · 离线版</title>
+  <link rel="stylesheet" href="style.css">
+  <script defer src="data.js"></script>
+  <script defer src="events.js"></script>
+  <script defer src="verbs.js"></script>
+  <script defer src="words.js"></script>
+  <script defer src="handbook.js"></script>
+  <script defer src="hints.js"></script>
+  <script defer src="guide.js"></script>
+  <script defer src="engine.js"></script>
+  <script defer src="store.js"></script>
+  <script defer src="layout.js"></script>
+  <script defer src="map.js"></script>
+  <script defer src="ui.js"></script>
+</head>
+<body>
+  <a class="skip" id="skip-scene" href="#room-title">跳到当前场景</a>
+  <div class="folio">
+    <header class="masthead">
+      <div class="brand">
+        <svg class="brand-mark" viewBox="0 0 44 44" aria-hidden="true" fill="none">
+          <circle cx="22" cy="22" r="20"/>
+          <circle cx="22" cy="22" r="16" stroke-dasharray="1 3"/>
+          <path d="M10 29 19 15l4 6 3-4 8 12H10Zm9-14 1 10 3-4m-7 12h12" stroke-linejoin="round"/>
+        </svg>
+        <div>
+          <h1>大洞穴探险</h1>
+          <p lang="en">Colossal Cave Adventure</p>
+        </div>
+      </div>
+      <span class="edition">离线版</span>
+    </header>
+
+    <main id="adventure" hidden>
+      <p class="sr-only" id="announcement" role="status"></p>
+      <div class="expedition-page" id="expedition-page" role="region" aria-label="探险记录">
+      <section class="scene" id="scene" aria-labelledby="room-title">
+        <svg class="landscape" id="scene-art" viewBox="0 0 684 292" preserveAspectRatio="xMidYMax slice" aria-hidden="true">
+          <defs>
+            <pattern id="paper-lines" width="5" height="5" patternUnits="userSpaceOnUse">
+              <path d="M0 1h5" stroke="#f5ebbd" stroke-opacity=".13" stroke-width=".7"/>
+            </pattern>
+            <pattern id="brick-lines" width="18" height="10" patternUnits="userSpaceOnUse">
+              <path d="M0 .5h18M0 5.5h18M5 .5v5m9 0v5" stroke="#412b23" stroke-opacity=".58" fill="none"/>
+            </pattern>
+            <pattern id="rock-lines" width="11" height="11" patternUnits="userSpaceOnUse" patternTransform="rotate(-25)">
+              <path d="M1 0v11m4 0V0" stroke="#bbc3a7" stroke-opacity=".32" fill="none"/>
+            </pattern>
+            <g id="fir">
+              <path d="M0 0-9 15l4-1-9 12 7-2-10 13 14-3v7h6v-7l14 3L7 24l7 2L5 14l4 1Z" fill="currentColor"/>
+              <path d="M0 5v29m0-16 5 4m-5 3-8 5" stroke="#dbdbab" stroke-opacity=".38" fill="none" stroke-width=".75"/>
+            </g>
+            <g id="contours" fill="none" stroke="currentColor" stroke-width=".85">
+              <path d="M-27 196C35 141 46 82 121 73s145 35 197 7 120-42 180-12 75 22 115-8 75-38 124-29"/>
+              <path d="M-27 212C40 153 52 96 123 87s144 35 197 7 116-40 176-12 80 24 120-6 73-38 124-30"/>
+              <path d="M-28 228C45 164 57 112 125 102s144 35 197 7 112-39 172-12 86 25 126-4 71-40 124-32"/>
+              <path d="M-26 245C49 178 64 128 127 118s144 33 197 7 108-39 168-13 90 25 130-4 72-41 124-34"/>
+              <path d="M-24 263C54 192 70 144 131 135s142 32 194 7 104-39 165-14 96 27 136-3 70-41 124-36"/>
+            </g>
+          </defs>
+
+          <g class="view view-road">
+            <circle cx="480" cy="75" r="53" fill="#e6bd71"/>
+            <circle cx="480" cy="75" r="61" fill="none" stroke="#e6bd71" stroke-dasharray="1 4"/>
+            <circle cx="480" cy="75" r="53" fill="url(#paper-lines)"/>
+            <use href="#contours" color="#d4be86" opacity=".32"/>
+            <path d="M0 207c84-26 116-51 181-54 54-3 78 14 122 1 55-16 93-28 132-27 38 1 74 17 113 14 45-3 80-33 136-54v205H0Z" fill="#66836e"/>
+            <path d="M0 218c107 2 144-10 203-38 55-26 108-37 155-18 48 19 72 10 108-5 61-24 139-42 218-19v154H0Z" fill="#435e50"/>
+            <path d="M0 254c87-42 143-41 206-32 59 8 101-31 145-43 46-12 82-7 123 6 46 15 119-16 210-11v118H0Z" fill="#2c4a40"/>
+            <path d="M0 267c97-38 174-37 253-22s106 22 169 6c90-23 144-35 262-22v63H0Z" fill="#243e35"/>
+            <path d="M472 181c-45 32-122 22-120 38s118 4 143 18-75 27-121 55h161c1-15 48-29 58-43 20-28-80-30-140-34-46-3-8-12 28-32Z" fill="#99ad81"/>
+            <path d="M472 185c-32 25-104 22-106 33m17 4c77 9 139 8 125 25m-29 16-41 17m81-51 28 4m-34 37 36-16" stroke="#e1d8a7" fill="none" opacity=".64"/>
+            <path d="M0 254c87-42 143-41 206-32 59 8 101-31 145-43 46-12 82-7 123 6 46 15 119-16 210-11v118H0Z" fill="url(#paper-lines)"/>
+            <g color="#273e34">
+              <use href="#fir" transform="translate(264 126) scale(.95)"/>
+              <use href="#fir" transform="translate(294 118) scale(1.15)"/>
+              <use href="#fir" transform="translate(324 134) scale(.85)"/>
+              <use href="#fir" transform="translate(365 108) scale(1.35)"/>
+              <use href="#fir" transform="translate(397 124) scale(1.08)"/>
+              <use href="#fir" transform="translate(532 120) scale(1.49)"/>
+              <use href="#fir" transform="translate(567 125) scale(1.21)"/>
+              <use href="#fir" transform="translate(595 99) scale(1.72)"/>
+            </g>
+            <g stroke-linejoin="round">
+              <path d="M432 149v34l49 12v-42l-25-24Z" fill="#b67c52" stroke="#222e26"/>
+              <path d="M481 153v42l49-16v-34l-25-20Z" fill="#866147" stroke="#222e26"/>
+              <path d="M433 152v31l48 12v-39l-25-24Z" fill="url(#brick-lines)"/>
+              <path d="m482 154 46-9v34l-46 15Z" fill="url(#brick-lines)"/>
+              <path d="m425 154 30-29 51-7 32 28-58 14-25-24-25 23Z" fill="#313c30" stroke="#d4b67d" stroke-width="1.15"/>
+              <path d="M456 128l26 27m-14-31 27 28m-13-30 27 27m-14-28 28 25" stroke="#d4b67d" stroke-opacity=".48"/>
+              <path d="M450 186v-22l14 2v24Zm58-27 10-2v10l-10 3Z" fill="#302e24"/>
+              <path d="m509 159 7-1v8l-7 2Z" fill="#e6bd71"/>
+            </g>
+            <g color="#1b312a">
+              <use href="#fir" transform="translate(198 159) scale(1.8)"/>
+              <use href="#fir" transform="translate(232 174) scale(1.43)"/>
+              <use href="#fir" transform="translate(615 119) scale(2.8)"/>
+              <use href="#fir" transform="translate(669 151) scale(2.5)"/>
+              <use href="#fir" transform="translate(572 171) scale(1.45)"/>
+            </g>
+          </g>
+
+          <g class="view view-house">
+            <path d="M313 292V114a141 141 0 0 1 282 0v178Z" fill="#455247"/>
+            <path d="M330 292V116a124 124 0 0 1 248 0v176Z" fill="#253c35" stroke="#a1865f"/>
+            <path d="M330 292V116a124 124 0 0 1 248 0v176Z" fill="url(#brick-lines)" opacity=".7"/>
+            <path d="M303 292V118a151 151 0 0 1 302 0v174M316 292V118a138 138 0 0 1 276 0v174M339 292V118a115 115 0 0 1 230 0v174" stroke="#c0a67a" opacity=".48" fill="none"/>
+            <path d="M0 241c118-18 221 6 322-30s206-38 362 8v73H0Z" fill="#384b41"/>
+            <path d="M0 248c157-10 245 3 335-25s171-29 349 7m-684 29c157-10 245 3 335-25s171-29 349 7" stroke="#9ba07d" opacity=".29" fill="none"/>
+            <path d="M475 195c58 3 107 20 79 40-28 19 36 32 84 57H463c-40-23-18-45 21-54 46-11 28-28-9-37Z" fill="#728b72"/>
+            <path d="M538 228c0 10-42 14-48 23-7 11 12 20 36 30m22-41c4 6 25 21 49 24" stroke="#d3cca2" opacity=".69" fill="none"/>
+            <path d="M376 173v33c0 21 119 21 119 0v-33Z" fill="#8b8064" stroke="#312f25" stroke-width="2"/>
+            <path d="M376 176v30c0 21 119 21 119 0v-30Z" fill="url(#brick-lines)"/>
+            <ellipse cx="435.5" cy="174" rx="59.5" ry="17" fill="#b4a17a" stroke="#d2bc89"/>
+            <ellipse cx="435.5" cy="175" rx="44" ry="10" fill="#3c5951" stroke="#5e6653"/>
+            <path d="M381 192c35 11 74 12 109 0m-104 13c29 9 65 11 98 2" stroke="#caba93" fill="none" opacity=".65"/>
+            <path d="M403 162v-47L435 94l37 22v48m-55-31h39m-21-33v66" fill="none" stroke="#d8b47a" stroke-width="3" stroke-linejoin="round"/>
+            <path d="M504 118V62h35v56Zm17-56v56m-17-28h35" fill="#c6a36a" stroke="#675539" stroke-width="3"/>
+            <path d="m504 118-59 68 54 11 40-79Z" fill="#d7aa62" opacity=".14"/>
+            <path d="M298 0h14v292h-14zM584 0h15v292h-15z" fill="#293b32" opacity=".32"/>
+            <path d="M0 239h684v53H0Z" fill="url(#paper-lines)"/>
+          </g>
+
+          <g class="view view-valley">
+            <circle cx="477" cy="58" r="41" fill="#e1cc91"/>
+            <circle cx="477" cy="58" r="48" fill="none" stroke="#e1cc91" stroke-dasharray="1 4"/>
+            <use href="#contours" color="#c3c0a2" opacity=".36"/>
+            <path d="m0 111 108-34 71 29 77-28 104 38 66-13 54 21 86-66 62 15 56-20v239H0Z" fill="#667f76"/>
+            <path d="m0 125 78-21 107 39 58-42 88 49 71-6 54 27 93-72 76 14 59-20v199H0Z" fill="#48665c"/>
+            <path d="m0 167 101-36 89 56 66-41 89 52 58-28 53 10 96-67 59 23 73-13v169H0Z" fill="#35554e"/>
+            <path d="M436 162c-28 20-5 26 37 36s4 21-90 32-69 30 29 62H273c-104-40-83-75 65-78 129-3 103-8 74-22s-15-22 11-30Z" fill="#92ad9b"/>
+            <path d="M427 169c-11 12-4 15 9 21m20 5 15 4m-52 25c-36 6-120 7-127 24-4 10 25 18 40 23m-53-41c-35 9-30 21-13 32" stroke="#e4debd" opacity=".8" fill="none"/>
+            <path d="M684 145 616 161 578 154 539 181 550 200 505 219 484 242 407 258 389 292h295Z" fill="#334c46"/>
+            <path d="M684 145 616 161 578 154 539 181 550 200 505 219 484 242 407 258 389 292h295Z" fill="url(#rock-lines)"/>
+            <path d="m563 182 55-14 46 4m-137 56 53-15 28 1m-174 55 72-21 43 6" fill="none" stroke="#adbaa0" opacity=".52"/>
+            <path d="m346 209 17-8 20 5 7 5-12 6-29-2Zm84 27 18-12 24 3 6 9-14 6-31 1Zm-151 27 13-8 20 7 3 6-21 2Z" fill="#516c62" stroke="#b3baa1" stroke-width=".85"/>
+            <g color="#203b32">
+              <use href="#fir" transform="translate(197 120) scale(1.54)"/>
+              <use href="#fir" transform="translate(228 98) scale(1.85)"/>
+              <use href="#fir" transform="translate(257 136) scale(1.25)"/>
+              <use href="#fir" transform="translate(564 82) scale(1.75)"/>
+              <use href="#fir" transform="translate(605 59) scale(2.41)"/>
+              <use href="#fir" transform="translate(649 77) scale(2.28)"/>
+              <use href="#fir" transform="translate(658 163) scale(2.7)"/>
+            </g>
+          </g>
+          <g class="view view-woodland">
+            <circle cx="541" cy="83" r="46" fill="#cfb778"/>
+            <circle cx="541" cy="83" r="53" fill="none" stroke="#d4bc88" stroke-dasharray="1 4"/>
+            <use href="#contours" color="#d4be86" opacity=".32"/>
+            <path d="M0 235C117 216 181 114 305 109s124 74 214 66 103-49 165-58v175H0Z" fill="#697c60"/>
+            <path d="M0 261c127-9 174-62 276-58s157-88 245-71 109 52 163 49v111H0Z" fill="#455d48"/>
+            <path d="M0 292c88-23 205-19 284-46s121-81 198-68 133 58 202 49v65Z" fill="#304a3e"/>
+            <path d="M0 292c88-23 205-19 284-46s121-81 198-68 133 58 202 49v65Z" fill="url(#paper-lines)"/>
+            <g color="#20392e">
+              <use href="#fir" transform="translate(346 133) scale(1.45)"/>
+              <use href="#fir" transform="translate(388 125) scale(1.56)"/>
+              <use href="#fir" transform="translate(416 118) scale(1.84)"/>
+              <use href="#fir" transform="translate(478 112) scale(2)"/>
+              <use href="#fir" transform="translate(530 140) scale(1.71)"/>
+              <use href="#fir" transform="translate(582 100) scale(2.7)"/>
+              <use href="#fir" transform="translate(636 118) scale(2.5)"/>
+            </g>
+          </g>
+          <g class="view view-stone">
+            <path class="stone-far" d="m0 171 162-15 161-82 88 26 67-74 85 53 121-29v242H0Z"/>
+            <path class="stone-near" d="m0 246 180-14 92-60 94 13 114-85 77 10 59-55 68 10v227H0Z"/>
+            <path d="m0 246 180-14 92-60 94 13 114-85 77 10 59-55 68 10v227H0Z" fill="url(#rock-lines)"/>
+            <path d="m290 262 122-80 51-5 78-49 62-1 46-41m-203 187 111-67 123-44" fill="none" stroke="#dbd3b0" stroke-opacity=".46"/>
+            <path class="stone-detail stone-slit" d="m518 70-57 73 7 37-64 47-13 65h-16l9-72 72-45-7-36 62-68Z" fill="#99b5a1"/>
+            <g class="stone-detail stone-depression" fill="none" stroke="#d4c198" stroke-width="2">
+              <path d="m381 205 78-45 104 22-71 58Z" fill="#303c33"/>
+              <path d="m404 212 77-47m-57 54 78-50m-53 58 74-53m-53 60 73-57m-143 16 113 31m-94-42 112 28m-94-39 112 25"/>
+            </g>
+            <g class="stone-detail stone-chamber">
+              <path d="m432 56 98-13 55 33-105 18Zm48 38-89 148 187 21 7-187Z" fill="#d7c790" fill-opacity=".15"/>
+              <path d="m432 56 98-13 55 33-105 18Zm17-3 48 38m-27-41 48 36m-27-39 49 36m-27-39 48 35m-114-10 103-17m-91 29 104-21" fill="none" stroke="#bfb88d"/>
+            </g>
+          </g>
+        </svg>
+        <div class="scene-caption" id="lit-caption">
+          <p class="scene-index"><span class="waypoint" aria-hidden="true"></span> 当前地点 <span id="room-number" class="room-number"></span></p>
+          <h2 id="room-title" tabindex="-1"></h2>
+          <p class="scene-english" id="room-english" lang="en"></p>
+        </div>
+        <div class="scene-caption dark-warning" id="dark-warning" hidden>
+          <h2 id="dark-title" tabindex="-1">现在一片漆黑</h2>
+          <p class="dark-english" lang="en">It is now pitch dark.</p>
+        </div>
+      </section>
+
+      <section class="opening-guide" id="opening-guide" aria-labelledby="opening-title" hidden>
+        <h3 id="opening-title">探险目标</h3>
+        <p id="opening-goal"></p>
+        <div class="opening-guide-footer">
+          <span>免费说明 · 不扣分</span>
+          <button type="button" class="paper-button" id="opening-handbook" aria-controls="handbook-article">在手册中查看</button>
+        </div>
+      </section>
+
+      <div class="journal">
+        <article class="page" aria-labelledby="page-title">
+          <div class="page-heading">
+            <h3 id="page-title" tabindex="-1">眼前所见</h3>
+            <div class="page-meta">
+              <span class="turn-counter">已走 <span id="turn-count">0</span> 回合</span>
+              <a class="map-jump" id="map-jump" href="#map-title">查看地图 <span aria-hidden="true">↓</span></a>
+              <button type="button" class="map-jump handbook-jump" id="handbook-jump" aria-controls="handbook">探险手册 <span aria-hidden="true">↓</span></button>
+            </div>
+          </div>
+          <div class="response" id="response" hidden><div class="feedback" id="feedback"></div></div>
+          <section class="decision" id="prompt" aria-labelledby="prompt-title" hidden>
+            <h4 id="prompt-title" tabindex="-1" aria-describedby="feedback">请选择</h4>
+            <div class="decision-actions">
+              <button type="button" class="paper-button primary" id="answer-yes">是 <span class="term" lang="en">（yes）</span></button>
+              <button type="button" class="paper-button" id="answer-no">否 <span class="term" lang="en">（no）</span></button>
+            </div>
+          </section>
+          <section class="decision ending" id="ending" aria-labelledby="ending-title" hidden>
+            <h4 id="ending-title" tabindex="-1">探险结束</h4>
+            <p id="final-score" hidden>最终得分 <strong id="score-value"></strong> <span class="assist-mark" id="score-assist" hidden>使用过辅助</span></p>
+          </section>
+          <div class="autosave-notice" id="autosave-warning" hidden>
+            <p id="autosave-message" role="alert"></p>
+            <button type="button" class="paper-button" id="autosave-replace">用当前进度替换本机存档</button>
+            <button type="button" class="paper-button" id="autosave-retry">重试自动保存</button>
+          </div>
+          <p class="walk-result" id="walk-status" role="status"></p>
+          <div class="exploration-assist" role="group" aria-label="探险辅助">
+            <div class="assist-actions">
+              <button type="button" class="paper-button" id="relaxed-toggle" aria-pressed="false" aria-describedby="relaxed-help">
+                悠闲探索 <span class="assist-state" id="relaxed-state" aria-hidden="true">关</span>
+              </button>
+              <button type="button" class="paper-button" id="undo-step" aria-describedby="undo-help" disabled>
+                <svg viewBox="0 0 16 16" aria-hidden="true"><path d="M6 3 2.5 6.5 6 10M2.5 6.5H10a3 3 0 1 1 0 6H8"/></svg>
+                撤销上一步
+              </button>
+              <button type="button" class="paper-button" id="history-restore" aria-describedby="history-restore-help" hidden>恢复保留的进度</button>
+              <span class="assist-mark" id="assist-used" hidden>使用过辅助</span>
+            </div>
+            <p class="assist-help"><span id="relaxed-help">开启后，灯不耗电，仍需携带并点亮。关闭后恢复原规则。</span> <span id="undo-help">开启后可撤销上一步，不占回合；「尝试返回」是洞内走法。</span></p>
+            <details class="history-tools" id="history-tools">
+              <summary>行动记录与回退</summary>
+              <div class="history-body">
+                <p class="field-note">选一条记录回到当时的状态，不占回合。回退会标记「使用过辅助」，不扣分。</p>
+                <p class="field-note" id="history-restore-help">撤销或回退会保留原进度；恢复时也会保留你当前的进度。</p>
+                <label for="history-step">行动记录</label>
+                <select class="journal-field" id="history-step" aria-controls="history-preview"></select>
+                <div class="history-paging" id="history-paging" hidden>
+                  <button type="button" class="paper-button" id="history-older" aria-label="上一页（较早的记录）">较早</button>
+                  <span id="history-range" aria-live="polite"></span>
+                  <button type="button" class="paper-button" id="history-newer" aria-label="下一页（较新的记录）">较新</button>
+                </div>
+                <form class="history-jump" id="history-jump-form" hidden>
+                  <label for="history-jump">记录编号</label>
+                  <input class="journal-field" id="history-jump" type="number" min="0" step="1" required>
+                  <button type="submit" class="paper-button" id="history-jump-go">查看</button>
+                </form>
+                <div class="history-preview" id="history-preview" role="status"></div>
+                <button type="button" class="paper-button" id="history-rewind" disabled>回到这一步</button>
+              </div>
+            </details>
+            <p class="field-note assist-feedback" id="assist-status" role="status"></p>
+          </div>
+          <div class="description" id="description"></div>
+          <div id="scene-actions" hidden></div>
+          <div id="scene-hint" hidden></div>
+          <div class="travel" id="travel">
+            <section class="travel-group" id="known-travel" aria-labelledby="known-title" hidden>
+              <h4 id="known-title">已知去处</h4>
+              <ul class="destinations" id="known-destinations"></ul>
+            </section>
+            <section class="travel-group" id="explore-travel" aria-labelledby="explore-title" hidden>
+              <h4 id="explore-title">继续探索</h4>
+              <div class="exploration-moves" id="exploration-moves"></div>
+            </section>
+            <div class="travel-tools" id="travel-tools"></div>
+            <div id="travel-response"></div>
+          </div>
+          <section class="ground" id="ground" aria-labelledby="ground-title" hidden>
+            <h4 id="ground-title">附近的物品</h4>
+            <ul id="ground-items" class="ground-items"></ul>
+          </section>
+          <div id="ground-response"></div>
+          <details class="original" id="original">
+            <summary>查看英文原文</summary>
+            <div class="original-text" lang="en">
+              <p id="original-room"></p>
+              <ul id="original-items" hidden></ul>
+              <section class="original-feedback" id="original-feedback" aria-labelledby="original-feedback-title" hidden>
+                <h4 id="original-feedback-title">Latest response</h4>
+                <div id="original-feedback-lines"></div>
+              </section>
+            </div>
+          </details>
+        </article>
+
+        <aside class="notebook" aria-label="随身笔记">
+          <p class="side-label">随身笔记</p>
+          <details class="note" id="bag" open>
+            <summary>
+              <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 9a4 4 0 0 1 4-4h6a4 4 0 0 1 4 4v11H5Zm5-4V3h4v2M5 11h14m-9-2v5m4-5v5m-5 3h6"/></svg>
+              <span>行囊</span>
+              <span class="note-count"><span id="bag-count">0</span><span class="sr-only"> 件物品</span></span>
+            </summary>
+            <div class="note-body">
+              <p class="empty" id="bag-empty">行囊还是空的。</p>
+              <ul class="bag-items" id="bag-items" hidden></ul>
+              <div id="bag-response"></div>
+            </div>
+          </details>
+          <details class="note item-notebook" id="item-notebook">
+             <summary>
+               <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 4h14v16H5zM8 4v16m3-11h5m-5 4h5"/></svg>
+               <span>物品笔记</span>
+             </summary>
+             <div class="note-body">
+               <p class="field-note">记录已经见过的物品和最后所见的位置。</p>
+               <label for="notebook-search">查找物品</label>
+               <input class="journal-field" id="notebook-search" type="search" placeholder="中文名或英文词" autocomplete="off" aria-controls="notebook-items">
+               <p class="field-note notebook-status" id="notebook-status" role="status"></p>
+               <ul class="notebook-items" id="notebook-items"></ul>
+             </div>
+           </details>
+           <details class="note handbook" id="handbook">
+             <summary id="handbook-summary">
+               <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 6c-2.5-2-6-2.5-9-1v13c3-1.5 6.5-1 9 1 2.5-2 6-2.5 9-1V5c-3-1.5-6.5-1-9 1Zm0 0v13M6 8.5l2.5.5M6 12l2.5.5m7-3.5 2.5-.5m-2.5 4 2.5-.5"/></svg>
+               <span>探险手册</span>
+             </summary>
+             <div class="note-body handbook-body">
+               <p class="field-note">打开主题不会揭开提示。</p>
+               <label for="handbook-search">查找主题</label>
+               <input class="journal-field" id="handbook-search" type="search" placeholder="中文或英文关键词" autocomplete="off" spellcheck="false" aria-controls="handbook-results">
+               <div id="handbook-list">
+                 <p class="field-note handbook-status" id="handbook-status" role="status"></p>
+                 <ul class="handbook-results" id="handbook-results" aria-label="手册主题"></ul>
+               </div>
+               <article class="handbook-article" id="handbook-article" aria-labelledby="handbook-title" hidden>
+                 <h4 id="handbook-title" tabindex="-1"></h4>
+                 <p id="handbook-intro"></p>
+                 <div id="handbook-tiers"></div>
+                 <button type="button" class="paper-button handbook-browse" id="handbook-browse" aria-controls="handbook-results">返回目录</button>
+               </article>
+               <button type="button" class="paper-button handbook-return" id="handbook-return" hidden>返回探险</button>
+             </div>
+           </details>
+           <p class="how-to" id="how-to"><span aria-hidden="true">◆</span> 点路标或方向探索。点带下划线的物品，再选要做的事。</p>
+          <details class="note save-note" id="save-tools">
+            <summary>
+              <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M6 3h9l4 4v14H6ZM9 3v7h7V5M9 21v-7h7v7"/></svg>
+              <span>探险存档</span>
+            </summary>
+            <div class="note-body">
+              <p class="field-note" id="autosave-status"></p>
+              <p class="empty">下载存档可另存一份；导入存档会替换当前进度。</p>
+              <div class="save-actions">
+                <button type="button" class="paper-button" id="save-export">下载存档</button>
+                <button type="button" class="paper-button" id="save-import">导入存档</button>
+                <button type="button" class="paper-button restart-button" id="restart">重新开始</button>
+              </div>
+              <input id="save-file" type="file" accept=".json,application/json" hidden>
+              <p class="feedback" id="save-status" role="status"></p>
+            </div>
+          </details>
+        </aside>
+      </div>
+      </div>
+      <section class="atlas" id="cave-map" aria-labelledby="map-title" data-dock="collapsed">
+        <div class="map-dock-top">
+          <div class="map-dock-place"><i aria-hidden="true"></i><span id="map-dock-location">位置不明</span></div>
+          <button type="button" id="map-toggle" aria-expanded="false" aria-controls="map-modes map-caption map-spell-tools map-view-tools map-inspector">展开地图</button>
+        </div>
+        <header class="atlas-heading">
+          <div class="atlas-heading-text">
+            <p class="atlas-kicker">随身笔记 <span aria-hidden="true">/</span> 地图</p>
+            <h2 id="map-title" tabindex="-1">探险地图</h2>
+            <p class="atlas-intro">只画已经到过的地点和走过的路线，不保证现在还能通行。</p>
+          </div>
+          <div class="map-modes" id="map-modes" role="group" aria-label="地图范围">
+            <button type="button" id="map-nearby" aria-pressed="true">当前位置附近</button>
+            <button type="button" id="map-all" aria-pressed="false">全部足迹</button>
+          </div>
+        </header>
+        <p class="map-empty" id="map-empty" hidden></p>
+        <div class="atlas-body" id="map-body" hidden>
+          <div class="map-sheet">
+            <figure class="map-plate">
+            <div class="map-scroll" id="map-scroll" role="region" aria-label="路线图画布" aria-describedby="map-summary" tabindex="0">
+              <svg id="map-graph" aria-hidden="true" focusable="false"></svg>
+            </div>
+            <figcaption class="map-caption" id="map-caption">
+              <span id="map-summary"></span>
+              <span class="map-legend">
+                <span id="map-current-key"><i class="map-key-current" aria-hidden="true"></i>当前位置</span>
+                <span><i class="map-key-line" aria-hidden="true"></i>走过</span>
+                <span><i class="map-key-line is-chance" aria-hidden="true"></i>偶然走过</span>
+              </span>
+              <span class="map-legend map-observation-key" role="group" aria-label="地点标记">
+                <span><i data-map-key="untried" aria-hidden="true"></i>有未试走法</span>
+                <span><i data-map-key="items" aria-hidden="true"></i>有可携物品</span>
+                <span><i data-map-key="tried" aria-hidden="true"></i>试过未走通</span>
+              </span>
+              <span class="map-key-note">地点标记按最近一次看清时的记录显示。</span>
+            </figcaption>
+            </figure>
+            <p class="map-dock-near" aria-hidden="true"><strong>邻近足迹</strong><span id="map-dock-neighbors"></span></p>
+            <p class="sr-only" id="map-room-list"></p>
+            <div class="map-spell-tools" id="map-spell-tools" hidden>
+              <div class="map-spell-list" role="group" aria-labelledby="map-spell-label">
+                <span id="map-spell-label">咒语路线</span>
+                <div id="map-spells"></div>
+              </div>
+              <div class="map-spell-detail" id="map-spell-detail" hidden></div>
+            </div>
+            <div class="map-view-tools" id="map-view-tools">
+              <span id="map-pan-hint" hidden>可滚动画布查看更多</span>
+              <button type="button" id="map-locate" hidden>在图上找我</button>
+              <a class="map-inspector-jump" href="#map-inspector-title">查看详情 <span aria-hidden="true">↓</span></a>
+            </div>
+          </div>
+          <section class="map-inspector" id="map-inspector" aria-labelledby="map-inspector-title">
+            <h3 id="map-inspector-title" tabindex="-1">地图详情</h3>
+            <p class="map-inspector-help">点图上的地点或箭头，也可以在这里选择。</p>
+            <div class="map-picker-row">
+              <div>
+                <label for="map-room">地点</label>
+                <select id="map-room" aria-controls="map-room-detail"></select>
+              </div>
+              <div id="map-route-tools" hidden>
+                <label for="map-route">路线</label>
+                <select id="map-route" aria-controls="map-detail"></select>
+              </div>
+            </div>
+            <p class="map-no-routes" id="map-no-routes" hidden>图上还没有画出走过的路线。</p>
+            <p class="sr-only" id="map-inspection-status" role="status"></p>
+            <div class="map-detail" id="map-room-detail" hidden></div>
+            <div class="map-walk-tools" id="map-walk-tools" hidden>
+              <button type="button" class="paper-button primary" id="map-walk" aria-describedby="map-walk-note">走到这里</button>
+              <p class="field-note" id="map-walk-note">按走过的路前进，会消耗回合，途中可能停下。</p>
+            </div>
+            <div class="map-detail" id="map-detail" hidden></div>
+          </section>
+        </div>
+      </section>
+      <dialog class="restart-dialog" id="restart-dialog" aria-labelledby="restart-title" aria-describedby="restart-copy">
+        <form method="dialog">
+          <h2 id="restart-title">重新开始探险？</h2>
+          <p id="restart-copy">这会替换当前进度和可恢复的进度。想保留的话，请先下载存档。</p>
+          <div class="decision-actions">
+            <button type="submit" class="paper-button" id="restart-cancel" value="cancel" autofocus>取消</button>
+            <button type="submit" class="paper-button primary" id="restart-confirm" value="restart">重新开始</button>
+          </div>
+        </form>
+      </dialog>
+    </main>
+    <noscript><p class="unavailable">请启用 JavaScript 后再开始探险。</p></noscript>
+    <p class="unavailable" id="load-error" hidden>未能载入游戏。请确认游戏文件都在同一个文件夹中，然后重新打开页面。</p>
+  </div>
+</body>
+</html>

@@ -1,0 +1,290 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1, interactive-widget=resizes-content">
+  <meta name="theme-color" content="#242c23">
+  <title>Zork I · 地下帝国</title>
+  <link rel="stylesheet" href="style.css">
+  <script defer src="story.js"></script>
+  <script defer src="runtime/zvm.min.js"></script>
+  <script defer src="runtime/adapter.js"></script>
+  <script defer src="zh.js"></script>
+  <script defer src="controls.js"></script>
+  <script defer src="travel.js"></script>
+  <script defer src="game.js"></script>
+  <script defer src="atlas.js"></script>
+  <script defer src="ui.js"></script>
+</head>
+<body>
+  <div class="folio">
+    <header class="masthead">
+      <div class="brand">
+        <h1 lang="en">Zork I</h1>
+        <span class="wordmark">地下帝国</span>
+      </div>
+      <p class="edition"><span>离线版</span><span lang="en">OFFLINE</span></p>
+    </header>
+
+    <noscript><p class="startup-message">请启用 JavaScript，再打开本页。</p></noscript>
+    <p class="startup-message" id="startup-error" role="alert" hidden></p>
+
+    <div class="expedition">
+    <aside class="atlas" id="atlas" data-expanded="false" aria-labelledby="atlas-title" hidden>
+      <header class="atlas-head">
+        <div class="atlas-title-group">
+          <p class="eyebrow" lang="en">FIELD ATLAS</p>
+          <h2 id="atlas-title">走过的路线</h2>
+        </div>
+        <p id="atlas-location" class="atlas-location"></p>
+        <span class="atlas-count" id="atlas-count"></span>
+        <button class="choice atlas-center" type="button" id="atlas-center" aria-label="在地图上定位到当前位置" disabled>定位</button>
+        <button class="choice atlas-toggle" type="button" id="atlas-toggle" aria-controls="atlas-map atlas-inspector atlas-tools" aria-expanded="false">展开地图</button>
+      </header>
+      <div class="atlas-map" id="atlas-map" role="region" aria-label="已到过的地点和路线" aria-describedby="atlas-pan" tabindex="0">
+        <div class="atlas-plane" id="atlas-plane">
+          <svg class="atlas-lines" id="atlas-lines" aria-hidden="true" focusable="false">
+            <defs>
+              <marker id="atlas-arrow" viewBox="0 0 8 8" refX="7" refY="4" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0 0 8 4 0 8 2 4Z"/></marker>
+            </defs>
+            <g id="atlas-connections"></g>
+          </svg>
+          <div id="atlas-stations"></div>
+        </div>
+      </div>
+      <p class="atlas-pan" id="atlas-pan">可滑动地图，点选地点查看路线。</p>
+      <section class="atlas-inspector" id="atlas-inspector" aria-labelledby="atlas-room-name">
+        <div class="atlas-inspection-head">
+          <div>
+            <p class="eyebrow" id="atlas-room-state">地点</p>
+            <h3 id="atlas-room-name" tabindex="-1">未选择地点</h3>
+          </div>
+          <button class="choice atlas-walk" type="button" id="walk-to" aria-describedby="atlas-step-note" hidden>前往</button>
+        </div>
+        <p class="quiet" id="atlas-step-note" hidden></p>
+        <p class="note-status" id="travel-status" role="status"></p>
+        <details class="atlas-route-drawer" id="atlas-route-drawer" hidden>
+          <summary>此处路线</summary>
+          <ul id="atlas-routes" class="atlas-routes"></ul>
+        </details>
+      </section>
+      <div id="atlas-tools" class="atlas-tools">
+        <label class="atlas-picker" for="atlas-selection">查看地点 <select id="atlas-selection" disabled></select></label>
+        <p class="atlas-legend"><span><i class="atlas-line" aria-hidden="true"></i>方向相符</span><span><i class="atlas-line atlas-line-other" aria-hidden="true"></i>其他路线</span><span>箭头表示实际走过的方向</span></p>
+      </div>
+    </aside>
+    <div class="expedition-body">
+    <main class="game" id="game" hidden>
+      <section class="scene" aria-labelledby="room-title">
+        <div class="plate" id="scene-plate" data-opening="false">
+          <svg class="woodcut" viewBox="0 0 420 270" preserveAspectRatio="xMidYMid slice" fill="none" aria-hidden="true" focusable="false">
+            <defs>
+              <pattern id="engraving" width="4" height="4" patternUnits="userSpaceOnUse" patternTransform="rotate(24)">
+                <path d="M0 1h4" stroke="#eee5bc" stroke-opacity=".15"/>
+              </pattern>
+              <g id="pine">
+                <path d="M0 0-10 25l6-2-13 18 8-3-13 18 9-3-12 16 21-6v13h8V63l21 6-12-16 9 3L9 38l8 3L4 23l6 2Z" fill="currentColor"/>
+                <path d="M0 13v54m0-38 5 7M0 47l-10 8m10 1 10 6" stroke="#a4a77d" stroke-opacity=".52" stroke-width=".8"/>
+              </g>
+            </defs>
+            <rect width="420" height="270" fill="#333e2e"/>
+            <circle cx="304" cy="80" r="49" fill="#ceb16d"/>
+            <circle cx="304" cy="80" r="49" fill="url(#engraving)"/>
+            <circle cx="304" cy="80" r="56" stroke="#b19c65" stroke-dasharray="1 5"/>
+            <path d="M0 117c51 12 96-28 146-16s83 21 123 3 90-22 151-1v167H0Z" fill="#65734e"/>
+            <path d="M0 133c78-10 108-34 174-19s102 7 138-6 68-15 108 2m-420 32c60-2 126-31 177-21s83 11 137-5 84-13 106-8" stroke="#a9a377" stroke-opacity=".58"/>
+            <path d="M0 152c60-24 105-25 159-9s109 1 157-8 81-15 104-8v143H0Z" fill="#4d5c40"/>
+            <path d="M0 189c71-20 117-18 175-3 70 18 162-29 245-20v104H0Z" fill="#3a4a36"/>
+            <path d="M0 208c81-32 100-26 178-12 45 8 142-20 242-19m-420 48c83-32 126-25 180-19 62 6 153-25 240-22M0 243c90-23 132-25 180-26 68-2 155-26 240-26m-420 69c79-19 128-26 178-31 90-9 160-29 242-31" stroke="#a4a77d" stroke-opacity=".48"/>
+            <g color="#354431">
+              <use href="#pine" transform="translate(102 88) scale(.72)"/>
+              <use href="#pine" transform="translate(129 96) scale(.61)"/>
+              <use href="#pine" transform="translate(152 91) scale(.69)"/>
+              <use href="#pine" transform="translate(341 99) scale(.81)"/>
+              <use href="#pine" transform="translate(365 77) scale(1.06)"/>
+            </g>
+            <path d="M234 188c4 12-3 19-31 30-30 12-38 34-24 52h105c-36-17-40-31-18-48 16-12 17-26 2-34Z" fill="#9b9d70"/>
+            <path d="M239 193c8 12-12 24-30 31-21 9-31 28-20 44m73-72c5 11-2 19-17 29-23 15-22 29 2 44" stroke="#d9c895" stroke-opacity=".7"/>
+            <path d="M132 183c37-10 135-10 193 2-36 15-144 19-193-2Z" fill="#28372b"/>
+            <g stroke="#31382a" stroke-linejoin="round" stroke-width="1.4">
+              <path d="M265 95V72h13v31Z" fill="#a98461"/>
+              <path d="M262 71h19v5h-19z" fill="#705d43"/>
+              <path d="M150 126v51l81 17v-57l-41-39Z" fill="#c5bf9d"/>
+              <path d="M231 137v57l76-14v-50l-39-34Z" fill="#f0e7c8"/>
+              <path d="m142 132 46-43 78-9 50 48-83 13-43-42-41 38Z" fill="#625944"/>
+              <path d="m142 132 46-43 78-9 50 48-83 13-43-42-41 38Z" fill="url(#engraving)"/>
+              <path d="m202 91 43 46m-28-48 45 46m-32-48 48 45m-32-46 48 44" stroke="#b9a980" stroke-width=".85"/>
+              <path d="m154 136 73 15m-73-7 73 16m-73-7 73 16m-73-7 73 16m-73-7 73 16m8-36 69-13m-69 21 69-13m-69 21 69-13m-69 21 69-13m-69 21 69-13" stroke="#6c7154" stroke-opacity=".66" stroke-width=".8"/>
+              <path d="m171 140 18 4v18l-18-4Zm85 9 18-3v39l-18 4Zm28-4 13-2v16l-13 2Z" fill="#3d4833"/>
+              <path d="m251 156 28 2-1 5-28-2Zm-1 15 30-12 2 5-30 12Zm-82-21 25-6 1 4-24 6Z" fill="#a98461"/>
+            </g>
+            <g color="#27372b">
+              <use href="#pine" transform="translate(12 96) scale(1.83)"/>
+              <use href="#pine" transform="translate(59 125) scale(1.42)"/>
+              <use href="#pine" transform="translate(92 155) scale(.88)"/>
+              <use href="#pine" transform="translate(412 82) scale(2.03)"/>
+              <use href="#pine" transform="translate(368 145) scale(1.28)"/>
+            </g>
+            <path d="M0 248c52 1 105-14 152-12m159-4c38-12 76-4 109-9m-419 42c67-6 104-15 139-16m179-1c32-8 58-11 96-12" stroke="#b8b387" stroke-opacity=".5" stroke-dasharray="14 4 3 5"/>
+            <rect width="420" height="270" fill="url(#engraving)" opacity=".5"/>
+          </svg>
+          <div class="caption">
+            <p class="eyebrow">当前地点</p>
+            <h2 id="room-title">正在载入</h2>
+            <p id="room-original" lang="en" hidden></p>
+          </div>
+        </div>
+
+        <dl class="stats" aria-label="游戏进度">
+          <div><dt>得分</dt><dd id="score">—</dd></div>
+          <div><dt>步数</dt><dd id="moves">—</dd></div>
+        </dl>
+
+        <div class="scene-controls">
+          <section class="control-group" aria-labelledby="directions-title" id="direction-group" hidden>
+            <h3 class="eyebrow" id="directions-title">方向</h3>
+            <div class="choices directions" id="directions"></div>
+          </section>
+          <details class="item-drawer" id="item-drawer" open>
+            <summary>查看物品</summary>
+            <div class="item-groups">
+              <section class="control-group" aria-labelledby="nearby-title">
+                <h3 class="eyebrow" id="nearby-title">身边</h3>
+                <div class="choices" id="nearby"></div>
+                <p class="quiet" id="nearby-empty">没有可选物品</p>
+              </section>
+              <section class="control-group" aria-labelledby="inventory-title">
+                <h3 class="eyebrow" id="inventory-title">随身物品</h3>
+                <div class="choices" id="inventory"></div>
+                <p class="quiet" id="inventory-empty">没有随身物品</p>
+              </section>
+              <section class="item-action-panel" id="item-action-panel" aria-labelledby="item-action-title" hidden>
+                <h3 id="item-action-title"></h3>
+                <div class="choices" id="item-actions"></div>
+                <button class="choice" type="button" id="compose-item">用于组合指令</button>
+              </section>
+            </div>
+          </details>
+        </div>
+      </section>
+
+      <section class="journal" aria-labelledby="journal-title">
+        <header class="journal-head">
+          <h2 id="journal-title">游戏记录</h2>
+          <p lang="en">TRANSCRIPT</p>
+        </header>
+        <div class="transcript" id="transcript" role="log" aria-labelledby="journal-title" tabindex="0"></div>
+        <div class="journal-tools">
+          <section class="answer-panel control-group" id="answer-panel" aria-labelledby="answer-title" hidden>
+            <h3 class="eyebrow" id="answer-title">选择回复</h3>
+            <div class="choices" id="answers"></div>
+          </section>
+          <section class="control-group" id="quick-group" aria-labelledby="quick-title" hidden>
+            <h3 class="eyebrow" id="quick-title">常用指令</h3>
+            <div class="choices" id="quick"></div>
+          </section>
+          <details class="tool-drawer" id="composer">
+            <summary>组合指令</summary>
+            <form class="composer-form" id="composer-form">
+              <p class="quiet">选择一个动作，再按需要添加物品。第二个物品可省略。</p>
+              <div class="composer-grid">
+                <label>动作 <select id="verb" required></select></label>
+                <label>物品 <select id="object"></select></label>
+                <label>连接词 <select id="preposition"></select></label>
+                <label>第二个物品 <select id="second-object"></select></label>
+              </div>
+              <div class="submit-row">
+                <output class="command-preview" id="composed-preview" for="verb object preposition second-object" lang="en" aria-label="组合指令预览"></output>
+                <button class="primary" type="submit" id="send-composed" disabled>执行</button>
+              </div>
+            </form>
+          </details>
+          <details class="tool-drawer" id="english-entry">
+            <summary>英文指令与点选字母</summary>
+            <form class="command-form" id="command-form">
+              <label for="command">英文指令</label>
+              <div class="command-entry">
+                <span class="prompt" aria-hidden="true">&gt;</span>
+                <input type="text" id="command" name="command" lang="en" autocomplete="off" autocapitalize="none" spellcheck="false" enterkeyhint="send" placeholder="LOOK" disabled>
+                <button class="primary" type="submit" id="send-command" disabled>发送 <span aria-hidden="true">↵</span></button>
+              </div>
+            </form>
+            <details class="key-drawer" id="token-entry">
+              <summary>点选字母、数字和空格</summary>
+              <div class="token-keys" id="token-keys"></div>
+              <div class="choices token-tools" id="token-tools">
+                <button class="choice" type="button" data-token=" ">空格</button>
+                <button class="choice" type="button" data-token="backspace">退格</button>
+                <button class="choice" type="button" data-token="clear">清空</button>
+              </div>
+              <div class="submit-row">
+                <output class="command-preview" id="token-preview" for="command" lang="en" aria-label="点选指令预览"></output>
+                <button class="primary" type="button" id="send-tokens" disabled>发送点选指令</button>
+              </div>
+            </details>
+          </details>
+        </div>
+      </section>
+    </main>
+    <section class="field-notes" id="field-notes" aria-label="探险手记" hidden>
+      <details class="note-drawer" id="hints">
+        <summary>提示</summary>
+        <p class="quiet" id="hint-note">提示从含蓄到具体，按需查看。</p>
+        <ol class="hint-list" id="hint-list" aria-live="polite"></ol>
+        <button class="choice" type="button" id="reveal-hint">显示提示</button>
+      </details>
+      <details class="note-drawer" id="history">
+        <summary>指令历史与回溯</summary>
+        <p class="quiet" id="history-help">回到执行某条指令之后的状态。若想撤回那条指令，请选它之前的位置。回溯会把本局标为使用过辅助功能，并只保留回溯前的一份进度。</p>
+        <div class="note-controls">
+          <label for="history-boundary">回到</label>
+          <select id="history-boundary" aria-describedby="history-help history-selection" disabled></select>
+          <p class="quiet history-selection" id="history-selection" hidden></p>
+          <div class="choices" id="history-paging" hidden>
+            <button class="choice" type="button" id="history-older">更早</button>
+            <button class="choice" type="button" id="history-newer">更新</button>
+            <span class="quiet history-page" id="history-page" role="status"></span>
+          </div>
+          <div class="choices">
+            <button class="choice" type="button" id="rewind-history" disabled>回到所选位置</button>
+            <button class="choice" type="button" id="restore-previous" disabled>返回回溯前</button>
+          </div>
+          <p class="note-status" id="history-status" role="status"></p>
+        </div>
+      </details>
+      <details class="note-drawer" id="notebook">
+        <summary>物品手记</summary>
+        <p class="quiet">只记你见过的物品和最后见到它们的地方。</p>
+        <div class="note-controls">
+          <label for="notebook-search">搜索物品或地点</label>
+          <input type="search" id="notebook-search" spellcheck="false" autocomplete="off">
+        </div>
+        <p class="quiet" id="notebook-status" role="status"></p>
+        <ul class="notebook-items" id="notebook-items" tabindex="0" aria-label="见过的物品" hidden></ul>
+      </details>
+      <details class="note-drawer" id="relaxed">
+        <summary>休闲模式</summary>
+        <p class="quiet">黄铜提灯不耗电，已经没电的也能重新点亮。还可以撤销最近一步。</p>
+        <label class="relaxed-option"><input type="checkbox" id="relaxed-mode">启用休闲模式</label>
+        <button class="choice" type="button" id="undo-turn" disabled>撤销一步</button>
+        <p class="quiet" id="assisted-label" hidden>本局使用过辅助功能。</p>
+      </details>
+    </section>
+    <footer class="folio-footer" id="save-tools" hidden>
+      <div class="save-actions">
+        <button type="button" id="export-save" disabled>导出存档</button>
+        <button type="button" id="choose-save" disabled>导入存档</button>
+        <input type="file" id="import-save" aria-label="导入存档文件" hidden>
+      </div>
+      <div>
+        <p class="footer-note">有译文时优先显示中文，其余回复保留英文。导出存档可在其他浏览器或设备继续；文件不含回溯备份。</p>
+        <p class="save-status" id="autosave-status" role="status"></p>
+        <button type="button" id="replace-autosave" hidden>用本局替换损坏的自动存档</button>
+        <p class="save-status" id="save-status" role="status"></p>
+      </div>
+    </footer>
+    </div>
+    </div>
+  </div>
+</body>
+</html>

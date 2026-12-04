@@ -1,0 +1,268 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="color-scheme" content="dark">
+  <title>离线文字冒险</title>
+  <style>
+    :root {
+      color-scheme: dark;
+      --ground: #101715;
+      --ink: #f4eedf;
+      --muted: #bebfb0;
+      --serif: "Songti SC", "Noto Serif CJK SC", "SimSun", Georgia, serif;
+      --sans: system-ui, "PingFang SC", "Microsoft YaHei", sans-serif;
+    }
+
+    *, *::before, *::after { box-sizing: border-box; }
+
+    body {
+      margin: 0;
+      min-block-size: 100vh;
+      color: var(--ink);
+      background:
+        radial-gradient(ellipse at 12% 0%, #253a31 0%, transparent 55%),
+        var(--ground);
+      font: 1rem/1.65 var(--sans);
+    }
+
+    main {
+      width: min(100% - 2rem, 63rem);
+      margin-inline: auto;
+      padding-block: clamp(3rem, 10vh, 7rem) 3rem;
+    }
+
+    header { margin-block-end: clamp(2rem, 5vw, 3.5rem); }
+
+    .eyebrow {
+      display: flex;
+      align-items: center;
+      gap: .75rem;
+      margin: 0 0 .85rem;
+      color: #d2c392;
+      font-size: .8125rem;
+      font-weight: 700;
+      letter-spacing: .18em;
+    }
+
+    .eyebrow::before {
+      content: "";
+      inline-size: 1.75rem;
+      border-top: 1px solid currentColor;
+    }
+
+    h1, h2 {
+      margin: 0;
+      font-family: var(--serif);
+      line-height: 1.18;
+    }
+
+    h1 {
+      font-size: clamp(2.25rem, 7vw, 5.25rem);
+      letter-spacing: .025em;
+    }
+
+    .intro {
+      max-inline-size: 29em;
+      margin: 1rem 0 0;
+      color: var(--muted);
+    }
+
+    .stories {
+      display: grid;
+      grid-template-columns: repeat(2, minmax(0, 1fr));
+      gap: 1.25rem;
+    }
+
+    .story {
+      --accent: #eac482;
+      --panel: #261f19;
+      --edge: #8c7151;
+      display: flex;
+      flex-direction: column;
+      min-inline-size: 0;
+      border: 1px solid var(--edge);
+      border-radius: .75rem;
+      background: var(--panel);
+      color: var(--ink);
+      text-decoration: none;
+    }
+
+    .story.zork {
+      --accent: #b8d2bd;
+      --panel: #182621;
+      --edge: #648573;
+    }
+
+    .story:hover { border-color: var(--accent); }
+    .story:hover h2, .story:focus-visible h2 { text-decoration: underline; text-underline-offset: .18em; }
+
+    .story:focus-visible {
+      outline: 3px solid #ffdf9d;
+      outline-offset: 5px;
+    }
+
+    .scene {
+      position: relative;
+      isolation: isolate;
+      overflow: hidden;
+      min-block-size: clamp(7rem, 17vw, 10rem);
+      padding: 1rem clamp(1rem, 3vw, 1.75rem);
+      border-radius: .6875rem .6875rem 0 0;
+      border-bottom: 1px solid var(--edge);
+      color: var(--accent);
+    }
+
+    .scene::before, .scene::after {
+      content: "";
+      position: absolute;
+      z-index: -1;
+      pointer-events: none;
+    }
+
+    .cave .scene {
+      background:
+        radial-gradient(ellipse at 78% 100%, #6f4530 0%, transparent 66%),
+        linear-gradient(145deg, #342720, #231b17);
+    }
+
+    .cave .scene::before {
+      inset: 0;
+      background: repeating-radial-gradient(ellipse 12rem 9rem at 76% 120%, transparent 0 12%, #eac48245 12.4% 12.9%, transparent 13.4% 19%);
+      -webkit-mask-image: linear-gradient(90deg, transparent 21%, #000 61%);
+      mask-image: linear-gradient(90deg, transparent 21%, #000 61%);
+    }
+
+    .cave .scene::after {
+      inset: auto 19% .875rem auto;
+      width: .45rem;
+      aspect-ratio: 1;
+      border-radius: 50%;
+      background: #ffe0a1;
+      box-shadow: 0 0 .85rem .42rem #ffba6180;
+    }
+
+    .zork .scene {
+      background:
+        radial-gradient(ellipse at 76% 87%, #3f6756 0%, transparent 55%),
+        linear-gradient(145deg, #253b34, #172720);
+    }
+
+    .zork .scene::before {
+      inset: 0;
+      background:
+        repeating-linear-gradient(0deg, transparent 0 16px, #b8d2bd1b 16px 17px),
+        repeating-linear-gradient(90deg, transparent 0 36px, #b8d2bd11 36px 37px);
+      -webkit-mask-image: linear-gradient(90deg, transparent 22%, #000 73%);
+      mask-image: linear-gradient(90deg, transparent 22%, #000 73%);
+    }
+
+    .zork .scene::after {
+      inset: 19% 16% -1px auto;
+      width: 24%;
+      border: 1px solid #9cbaa3;
+      border-radius: 50% 50% 0 0 / 36% 36% 0 0;
+      background: linear-gradient(90deg, #121f1a 49%, #557868 50% 51%, #21362d 52%);
+      box-shadow: 0 0 0 .5rem #adcab326, 0 0 0 .5625rem #adcab35c, 0 0 0 1.1rem #adcab31b, 0 0 0 1.16rem #adcab34d;
+    }
+
+    .number {
+      display: inline-block;
+      padding: .1rem .48rem;
+      border: 1px solid currentColor;
+      border-radius: .25rem;
+      background: var(--panel);
+      font: .75rem/1.5 ui-monospace, monospace;
+      letter-spacing: .12em;
+    }
+
+    .story-body {
+      display: grid;
+      grid-template-columns: minmax(0, 1fr) auto;
+      grid-template-rows: auto 1fr;
+      align-items: start;
+      gap: .65rem 1rem;
+      flex: 1;
+      padding: clamp(1rem, 3vw, 1.75rem);
+    }
+
+    h2 {
+      min-block-size: 3.65rem;
+      font-size: clamp(1.375rem, 3vw, 2rem);
+    }
+
+    .subtitle {
+      display: block;
+      margin-block-start: .35rem;
+      color: var(--accent);
+      font: 400 .95rem/1.3 Georgia, serif;
+    }
+
+    .hook {
+      grid-column: 1 / -1;
+      max-inline-size: 23em;
+      margin: 0;
+      color: var(--muted);
+      font-size: .9375rem;
+    }
+
+    .arrow {
+      display: grid;
+      place-items: center;
+      inline-size: 2rem;
+      block-size: 2rem;
+      border: 1px solid var(--edge);
+      border-radius: 50%;
+      color: var(--accent);
+      font-size: 1.125rem;
+      line-height: 1;
+    }
+
+    .story:hover .arrow, .story:focus-visible .arrow {
+      border-color: var(--accent);
+      background: var(--accent);
+      color: var(--panel);
+    }
+
+    @media (max-width: 42rem) {
+      .stories { grid-template-columns: 1fr; }
+      h2 { min-block-size: 0; }
+    }
+
+    @media (forced-colors: active) {
+      .story, .arrow { color: LinkText; border-color: LinkText; }
+      .story:focus-visible { outline-color: Highlight; }
+    }
+  </style>
+</head>
+<body>
+  <main>
+    <header>
+      <p class="eyebrow">经典文字游戏</p>
+      <h1>离线文字冒险</h1>
+      <p class="intro">选一个故事出发吧。点选场景里的物品和行动，看看下一步会发生什么。</p>
+    </header>
+
+    <div class="stories">
+      <a class="story cave" href="adventure/web/index.html" aria-labelledby="cave-title" aria-describedby="cave-hook">
+        <div class="scene" aria-hidden="true"><span class="number">01</span></div>
+        <div class="story-body">
+          <h2 id="cave-title">大洞穴探险 <span class="subtitle">/ <span lang="en">Colossal Cave Adventure</span></span></h2>
+          <span class="arrow" aria-hidden="true">→</span>
+          <p class="hook" id="cave-hook">沿着林间小路寻找洞穴入口。点亮灯，在岔路与回声之间寻找宝藏。</p>
+        </div>
+      </a>
+
+      <a class="story zork" href="zork/web/index.html" aria-labelledby="zork-title" aria-describedby="zork-hook">
+        <div class="scene" aria-hidden="true"><span class="number">02</span></div>
+        <div class="story-body">
+          <h2 id="zork-title"><span lang="en">Zork I</span>：地下帝国</h2>
+          <span class="arrow" aria-hidden="true">→</span>
+          <p class="hook" id="zork-hook">一座白房子，一扇紧闭的前门。循着线索，看看地下藏着怎样的世界。</p>
+        </div>
+      </a>
+    </div>
+  </main>
+</body>
+</html>
