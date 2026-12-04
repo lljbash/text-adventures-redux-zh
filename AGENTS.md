@@ -14,10 +14,15 @@ The root `index.html` is a launcher. Each game's `web/` directory is also a stan
 - `zork/web/story.js` wraps the pinned original story; `zork/web/runtime/zvm.min.js` is the vendored interpreter. Add clickable actions in `zork/web/controls.js` by composing commands for the parser. Derive results from VM callbacks in `zork/web/game.js` rather than updating a second copy of the world.
 - Translation keys in `zork/web/zh.js` are **output fragments**, sometimes only half a sentence. When a translated line reads oddly, inspect the turn's `parts` before adding a key for the whole English sentence. Object IDs and properties are specific to the bundled story; see the [runtime notes](zork/web/runtime/README.md) before changing the adapter.
 
-## Saves, discovery, and copy
+## Quality-of-life design
+
+- **Reduce repeated work.** When a player chooses a known destination, follow only routes they have walked in that direction. Execute each move through the game, spend its normal turn, and stop at a blocked exit, a new danger, or a prompt that needs a decision.
+- **Help players remember what they discovered.** Mark an item's last sighting, even if it has since moved out of sight. Offer puzzle hints in layers: opening a topic lets the player choose how much to reveal, up to the solution.
+- **Separate convenience from assistance.** Searching notes and resuming a save are ordinary play. Let players explicitly choose features that change a constraint (unlimited lamp power) or revise a decision (rewind), and mark the run as assisted when they use them.
+
+## Saves and player-facing copy
 
 - Both games restore progress by replaying inputs from a seed. A change to random draws, turn costs, or prompt handling can change an old save's outcome. For changes in those areas, import a save exported **before** the change and check the next action as well as the restored scene.
-- Map arrows record travel in the direction witnessed. Item notes record the last sighting. Preserve that distinction when adding shortcuts or search results: a known destination is not evidence of a return route, and a remembered item may have moved.
 - Keep Chinese narration first and the original English available. Keep natural negatives that explain rules or consequences. Trim an appended denial only when it answers an imagined misunderstanding and adds nothing the player can act on.
 
 ## Focused verification
