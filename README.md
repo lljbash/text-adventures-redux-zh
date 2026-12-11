@@ -1,15 +1,17 @@
 # 文字冒险 · 中文新装版
 
-用中文重玩经典文字冒险：点选行动，绘出地图，随时回退。英文原文随时可展开。
+用中文重玩经典文字冒险：点选行动，绘出地图，随时回退。英文原文可展开。
 
-下载并解压 `text-adventures-redux-zh`，双击根目录的 **[index.html](index.html)** 选择游戏。游玩全程离线，无需安装或启动服务。
+**在线版**：[lljbash.github.io/text-adventures-redux-zh](https://lljbash.github.io/text-adventures-redux-zh/)，点开即玩，无需下载或安装。
+
+**离线版**：下载并解压 `text-adventures-redux-zh`，双击根目录的 [index.html](index.html) 选择游戏。可自己留一份，无需网络、安装或启动服务。
 
 | 游戏 | 玩法 |
 | --- | --- |
 | [大洞穴探险](adventure/web/index.html) | 从井房出发，在地下洞穴寻找宝物。遇到难题时，可按已见过的线索查探险手册。[游戏说明](adventure/web/README.md) |
 | [Zork I：地下帝国](zork/web/index.html) | 从白房子门前的信箱开始探索。可以点选物品组合动作，也可以直接输入英文指令。[游戏说明](zork/web/README.md) |
 
-两款游戏分别存档。**从旧目录搬过来继续玩**：先在旧页面导出 JSON，再在新目录打开对应的游戏并导入。只想带走一款时，复制它的整个 `web/` 目录即可。
+两款游戏分别存档。换地址继续玩（在线版与离线版之间也算）：先在旧页面导出 JSON，再在新页面打开对应的游戏并导入。单款只需复制整个 `web/` 目录。
 
 ## 开发与验证
 
